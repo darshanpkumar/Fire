@@ -1,18 +1,25 @@
-from app.utils import clean_text,avg_score,is_pass
+from fastapi import FastAPI
+from pydantic import BaseModel, Field
 
-def main() -> None:
-    sample = "My name is DARSHAN"
-    scores = [10,20,30,40,50]
+app = FastAPI()
 
-    print(f"Cleaned text: {clean_text(sample)}")
-    print(f"Average score: {avg_score(scores)}")
+# class predictReq(BaseModel):
+#     dist_km : float = Field(gt=0)
+#     items :int = Field(ge=1 ,le=50)
 
-    for score in scores:
-        if is_pass(score):
-            status = "PASS"
-        else:
-            status = "FAIL"
-        print(f"Score {score} : {status}")
+# @app.post("/predict",response_model=predictRes)
+# def predict(data: predictReq):
+#     eta = data.dist_km *4 + data.items*2
+#     return {"etaMin":eta }
 
-if __name__ == "__main__":
-    main()
+class predictReq(BaseModel):
+    num1 : float = Field
+    num2 :int = Field(gt=0,le=20)
+
+class predictRes(BaseModel):
+    ans:float
+
+@app.post("/div",response_model=predictRes)
+def div(data: predictReq):
+    answer = data.num1/data.num2
+    return {"ans":answer}

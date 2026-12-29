@@ -1,4 +1,3 @@
-```markdown
 # Fire — Python Utilities & FastAPI Service
 
 A lightweight, type-hinted Python project combining core string/numerical utility functions with a FastAPI REST API backed by Pydantic validation, logging, error handling, and a `pytest` test suite.

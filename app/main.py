@@ -15,12 +15,8 @@ class PredictRequest (BaseModel):
 class PredictResponse(BaseModel):
     ans:float
 
-# @app.post("/div",response_model=PredictResponse)
-# def div(data: PredictRequest ):
-#     answer = data.num1/data.num2
-#     return {"ans":answer}
 
-@app.post("/div")
+@app.post("/div", response_model=PredictResponse)
 def div(req: PredictRequest):
     logger.info("Divide request: %s/%s",req.num1,req.num2)
     if req.num1 == 0:

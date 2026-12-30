@@ -47,6 +47,11 @@ Day1/
 * Added structured `logging` (`INFO` for incoming `/div` requests, `WARNING` when `num1` is zero) and `HTTPException(status_code=400)` error handling in `app/main.py`.
 * Added `tests/test_api.py` covering `200`, `422`, and `400` responses via FastAPI `TestClient`.
 
+## Day 4 — Docker
+- Added `Dockerfile` (`python:3.12-slim`, Uvicorn on `0.0.0.0:8000`) and `.dockerignore`.
+- Build: `docker build -t fire-api .`
+- Run: `docker run -p 8000:8000 fire-api`
+
 ## Prerequisites
 
 * **Python 3.10+**
